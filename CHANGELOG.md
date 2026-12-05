@@ -3,6 +3,12 @@
 This package continues `moselwal/webmcp` (last release 1.5.8) as
 `koh/webmcp` with a fresh history. Releases from 1.6.0 on are listed here.
 
+## [1.9.58](https://git.ole-hartwig.eu/ai-ready-platform/platform/webmcp/compare/v1.9.57...v1.9.58) (2026-12-05)
+
+### :repeat: Chores
+
+* **deps:** refresh lock file (transitive deps, e.g. guzzle) [security] ([2009acf](https://git.ole-hartwig.eu/ai-ready-platform/platform/webmcp/commit/2009acfadec616fa17146028584bdb5e9dae6c10))
+
 ## [1.9.57](https://git.ole-hartwig.eu/ai-ready-platform/platform/webmcp/compare/v1.9.56...v1.9.57) (2026-12-05)
 
 ### :repeat: Chores
