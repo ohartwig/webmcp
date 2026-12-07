@@ -3,6 +3,21 @@
 This package continues `moselwal/webmcp` (last release 1.5.8) as
 `koh/webmcp` with a fresh history. Releases from 1.6.0 on are listed here.
 
+## [1.9.63](https://git.ole-hartwig.eu/ai-ready-platform/platform/webmcp/compare/v1.9.62...v1.9.63) (2026-12-07)
+
+### :repeat: Chores
+
+* **deps:** refresh lock file (transitive deps, e.g. guzzle) [security] ([48c9963](https://git.ole-hartwig.eu/ai-ready-platform/platform/webmcp/commit/48c9963dc449643fc524a49ce70a1985ac933dd4))
+* **deps:** update lefthook hook images ([0a2d99e](https://git.ole-hartwig.eu/ai-ready-platform/platform/webmcp/commit/0a2d99e78785457ec238c6beff218441d5ddd08e))
+* **deps:** refresh lock file (transitive deps, e.g. guzzle) ([efe0f7f](https://git.ole-hartwig.eu/ai-ready-platform/platform/webmcp/commit/efe0f7f109d6af50df2c7b9b07e900fd90d11d0b))
+* **deps:** refresh lock file (transitive deps, e.g. guzzle) [security] ([b4452f4](https://git.ole-hartwig.eu/ai-ready-platform/platform/webmcp/commit/b4452f45c93c1226d4aee8971738b4505a88ce67))
+* **deps:** refresh lock file (transitive deps, e.g. guzzle) [security] ([5e080f0](https://git.ole-hartwig.eu/ai-ready-platform/platform/webmcp/commit/5e080f088966ebd6974d469873098d629040f772))
+* **deps:** refresh lock file (transitive deps, e.g. guzzle) [security] ([adff580](https://git.ole-hartwig.eu/ai-ready-platform/platform/webmcp/commit/adff5809dcc95199ce5b94d504265a8ac1cb0c67))
+* **deps:** refresh lock file (transitive deps, e.g. guzzle) [security] ([f32c412](https://git.ole-hartwig.eu/ai-ready-platform/platform/webmcp/commit/f32c41223883c81dd4051b23bb965450b4fd52d1))
+* **deps:** refresh lock file (transitive deps, e.g. guzzle) [security] ([27f0043](https://git.ole-hartwig.eu/ai-ready-platform/platform/webmcp/commit/27f004341cdc38924dde74913e38e7fda6a33069))
+* **deps:** refresh lock file (transitive deps, e.g. guzzle) [security] ([55f9c2c](https://git.ole-hartwig.eu/ai-ready-platform/platform/webmcp/commit/55f9c2c01dff05d1057c3807e7545908dd77b7a5))
+* **deps:** refresh lock file (transitive deps, e.g. guzzle) ([3899c0e](https://git.ole-hartwig.eu/ai-ready-platform/platform/webmcp/commit/3899c0e65308913f0f7bce26fdc3b9d362b119ff))
+
 ## [1.9.62](https://git.ole-hartwig.eu/ai-ready-platform/platform/webmcp/compare/v1.9.61...v1.9.62) (2026-12-05)
 
 ### :repeat: Chores
