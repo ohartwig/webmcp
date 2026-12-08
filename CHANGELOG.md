@@ -3,6 +3,16 @@
 This package continues `moselwal/webmcp` (last release 1.5.8) as
 `koh/webmcp` with a fresh history. Releases from 1.6.0 on are listed here.
 
+## [1.10.0](https://git.ole-hartwig.eu/ai-ready-platform/platform/webmcp/compare/v1.9.70...v1.10.0) (2026-12-08)
+
+### :sparkles: Features
+
+* **webmcp:** declare consequentialHint, outputSchema and honour the execute signal ([59bbed6](https://git.ole-hartwig.eu/ai-ready-platform/platform/webmcp/commit/59bbed640f773f9298597f9cc628de7d1fefb521))
+
+### :bug: Fixes
+
+* **discovery:** stop serving a Web Bot Auth key directory nothing signs with ([df7bedd](https://git.ole-hartwig.eu/ai-ready-platform/platform/webmcp/commit/df7bedd741dcce01422728245c1b0dc045699cd3))
+
 ## [1.9.70](https://git.ole-hartwig.eu/ai-ready-platform/platform/webmcp/compare/v1.9.69...v1.9.70) (2026-12-08)
 
 ### :repeat: Chores
