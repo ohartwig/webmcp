@@ -197,17 +197,20 @@ final readonly class AgentDiscoveryMiddleware implements MiddlewareInterface
         );
 
         // ARD v0.91 §5.1 requires only `entries`; every other top-level
-        // member is transport-defined and ignored by ARD. specVersion and host
-        // are the AI Catalog envelope (ai-catalog.schema.json in the ARD
-        // repository, which requires specVersion and allows only "1.0"): the
-        // same document answers under ai-catalog.json, where a validator
-        // checks exactly these two keys - isitagentready.com scored the
-        // catalogue as missing without them. "1.0" is therefore the AI Catalog
-        // version, not ARD's, and must not be replaced by "0.91". The host
+        // member is transport-defined and ignored by ARD, which defines no
+        // specVersion of its own. specVersion and host are the AI Catalog
+        // envelope: the same document answers under ai-catalog.json, and
+        // AI Catalog v0.9 (github.com/Agent-Card/ai-catalog, "Version
+        // Handling") requires specVersion and has release-candidate
+        // implementations write "0.9"; "1.0" is reserved for the final
+        // release and v0.9 is not an alias for it. The copy of
+        // ai-catalog.schema.json in the ARD repository still enumerates only
+        // "1.0" and does not override the AI Catalog specification. Never
+        // "0.91": that is ARD's revision, not a catalog version. The host
         // identifier is the domain, the publisher every entry's URN is
         // anchored to.
         return $this->jsonResponse([
-            'specVersion' => '1.0',
+            'specVersion' => '0.9',
             'host' => [
                 'displayName' => $title,
                 'identifier' => $publisher,
