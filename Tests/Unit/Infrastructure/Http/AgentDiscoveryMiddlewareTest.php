@@ -280,10 +280,10 @@ final class AgentDiscoveryMiddlewareTest extends TestCase
     }
 
     /**
-     * ARD §4.1: a manifest is an envelope with specVersion and a host object
-     * around the entries; a registry validates the envelope before it reads a
-     * single entry. The host identifier is the publisher domain the URNs are
-     * anchored to.
+     * The manifest carries the AI Catalog v0.9 envelope (specVersion "0.9"
+     * and a host object) around the entries ARD reads; ARD ignores the other
+     * top-level members. The host identifier is the publisher domain the URNs
+     * are anchored to.
      */
     #[Test]
     public function wrapsTheEntriesInTheArdEnvelope(): void
@@ -291,7 +291,7 @@ final class AgentDiscoveryMiddlewareTest extends TestCase
         $this->activateExtensions([]);
         $catalog = $this->ardCatalog();
 
-        self::assertSame('1.0', $catalog['specVersion']);
+        self::assertSame('0.9', $catalog['specVersion']);
         self::assertSame('example.com', $catalog['host']['identifier']);
         self::assertNotSame('', $catalog['host']['displayName']);
         self::assertIsArray($catalog['entries']);
