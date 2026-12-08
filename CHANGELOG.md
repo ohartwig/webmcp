@@ -3,6 +3,12 @@
 This package continues `moselwal/webmcp` (last release 1.5.8) as
 `koh/webmcp` with a fresh history. Releases from 1.6.0 on are listed here.
 
+## [1.10.1](https://git.ole-hartwig.eu/ai-ready-platform/platform/webmcp/compare/v1.10.0...v1.10.1) (2026-12-08)
+
+### :bug: Fixes
+
+* **discovery:** declare AI Catalog specVersion 0.9, not 1.0 ([b35315e](https://git.ole-hartwig.eu/ai-ready-platform/platform/webmcp/commit/b35315eeb6226b803c268b0a91f0cafff264f233))
+
 ## [1.10.0](https://git.ole-hartwig.eu/ai-ready-platform/platform/webmcp/compare/v1.9.70...v1.10.0) (2026-12-08)
 
 ### :sparkles: Features
