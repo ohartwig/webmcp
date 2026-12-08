@@ -552,6 +552,19 @@ final class AgentDiscoveryMiddlewareTest extends TestCase
         self::assertSame(404, $this->middlewareWithTools($this->builtInTools())->process($request, $handler)->getStatusCode());
     }
 
+    #[Test]
+    public function leavesTheWebBotAuthDirectoryToTheSite(): void
+    {
+        $request = (new ServerRequest('https://example.com/.well-known/http-message-signatures-directory'))->withAttribute('site', $this->site());
+
+        $handler = $this->createMock(RequestHandlerInterface::class);
+        $handler->expects(self::once())->method('handle')->willReturn(new Response(null, 404));
+
+        $response = $this->middlewareWithTools($this->builtInTools())->process($request, $handler);
+
+        self::assertSame(404, $response->getStatusCode());
+    }
+
     /**
      * @return iterable<string, array{string, string}>
      */
@@ -559,7 +572,6 @@ final class AgentDiscoveryMiddlewareTest extends TestCase
     {
         yield 'server card' => ['/.well-known/mcp/server-card.json', 'serverInfo'];
         yield 'legacy skill detail' => ['/.well-known/agent-skills/search.json', 'endpoint'];
-        yield 'web bot auth' => ['/.well-known/http-message-signatures-directory', 'keys'];
     }
 
     #[Test]
