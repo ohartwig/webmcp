@@ -7,6 +7,7 @@ namespace Koh\WebMcp\Infrastructure\ToolProvider;
 use Koh\WebMcp\Domain\Contract\ToolProviderInterface;
 use Koh\WebMcp\Domain\Model\ToolAnnotations;
 use Koh\WebMcp\Domain\Model\ToolDefinition;
+use Koh\WebMcp\Domain\Model\ToolOutputSchema;
 
 final readonly class NavigationToolProvider implements ToolProviderInterface
 {
@@ -38,6 +39,27 @@ final readonly class NavigationToolProvider implements ToolProviderInterface
                     untrustedContentHint: true,
                 ),
                 title: 'Navigation Tree',
+                outputSchema: ToolOutputSchema::envelope([
+                    'type' => 'object',
+                    'properties' => [
+                        'rootPageId' => ['type' => 'integer'],
+                        'navigation' => ['type' => 'array', 'items' => ['$ref' => '#/$defs/node']],
+                    ],
+                    'required' => ['rootPageId', 'navigation'],
+                    '$defs' => [
+                        'node' => [
+                            'type' => 'object',
+                            'properties' => [
+                                'pageId' => ['type' => 'integer'],
+                                'title' => ['type' => 'string'],
+                                'slug' => ['type' => 'string'],
+                                'type' => ['type' => 'string', 'enum' => ['page', 'external_url', 'shortcut', 'other']],
+                                'children' => ['type' => 'array', 'items' => ['$ref' => '#/$defs/node']],
+                            ],
+                            'required' => ['pageId', 'title', 'slug', 'type'],
+                        ],
+                    ],
+                ]),
             ),
         ];
     }

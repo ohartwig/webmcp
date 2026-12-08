@@ -28,13 +28,20 @@ final class ToolAnnotationsTest extends TestCase
     public function toArrayReturnsCorrectStructure(): void
     {
         $annotations = new ToolAnnotations(readOnlyHint: true);
-        self::assertSame(['readOnlyHint' => true, 'untrustedContentHint' => false], $annotations->toArray());
+        self::assertSame(['readOnlyHint' => true, 'untrustedContentHint' => false, 'consequentialHint' => false], $annotations->toArray());
     }
 
     #[Test]
     public function toArrayReflectsReadOnlyHintFalse(): void
     {
         $annotations = new ToolAnnotations(readOnlyHint: false);
-        self::assertSame(['readOnlyHint' => false, 'untrustedContentHint' => false], $annotations->toArray());
+        self::assertSame(['readOnlyHint' => false, 'untrustedContentHint' => false, 'consequentialHint' => false], $annotations->toArray());
+    }
+
+    #[Test]
+    public function consequentialHintDefaultsToFalseAndIsExported(): void
+    {
+        self::assertFalse((new ToolAnnotations())->consequentialHint);
+        self::assertTrue((new ToolAnnotations(readOnlyHint: false, consequentialHint: true))->toArray()['consequentialHint']);
     }
 }

@@ -7,6 +7,7 @@ namespace Koh\WebMcp\Infrastructure\ToolProvider;
 use Koh\WebMcp\Domain\Contract\ToolProviderInterface;
 use Koh\WebMcp\Domain\Model\ToolAnnotations;
 use Koh\WebMcp\Domain\Model\ToolDefinition;
+use Koh\WebMcp\Domain\Model\ToolOutputSchema;
 
 final readonly class PageContentToolProvider implements ToolProviderInterface
 {
@@ -41,6 +42,37 @@ final readonly class PageContentToolProvider implements ToolProviderInterface
                     untrustedContentHint: true,
                 ),
                 title: 'Page Content',
+                outputSchema: ToolOutputSchema::envelope([
+                    'type' => 'object',
+                    'properties' => [
+                        'page' => [
+                            'type' => 'object',
+                            'properties' => [
+                                'pageId' => ['type' => 'integer'],
+                                'title' => ['type' => 'string'],
+                                'slug' => ['type' => 'string'],
+                                'description' => ['type' => 'string'],
+                                'abstract' => ['type' => 'string'],
+                            ],
+                            'required' => ['pageId', 'title', 'slug'],
+                        ],
+                        'content' => [
+                            'type' => 'array',
+                            'items' => [
+                                'type' => 'object',
+                                'properties' => [
+                                    'type' => ['type' => 'string'],
+                                    'colPos' => ['type' => 'integer'],
+                                    'header' => ['type' => 'string'],
+                                    'subheader' => ['type' => 'string'],
+                                    'bodytext' => ['type' => 'string'],
+                                ],
+                                'required' => ['type', 'colPos'],
+                            ],
+                        ],
+                    ],
+                    'required' => ['page', 'content'],
+                ]),
             ),
         ];
     }
