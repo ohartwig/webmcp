@@ -53,7 +53,7 @@ final class ToolDefinitionTest extends TestCase
         self::assertSame('navigation', $array['name']);
         self::assertSame('Get navigation', $array['description']);
         self::assertSame(['type' => 'object'], $array['inputSchema']);
-        self::assertSame(['readOnlyHint' => false, 'untrustedContentHint' => false], $array['annotations']);
+        self::assertSame(['readOnlyHint' => false, 'untrustedContentHint' => false, 'consequentialHint' => false], $array['annotations']);
     }
 
     #[Test]
@@ -78,5 +78,22 @@ final class ToolDefinitionTest extends TestCase
         );
 
         self::assertSame('', $definition->apiEndpoint);
+    }
+
+    #[Test]
+    public function outputSchemaIsOmittedUnlessDeclared(): void
+    {
+        $definition = new ToolDefinition(name: 'test', description: 'Test', inputSchema: []);
+
+        self::assertArrayNotHasKey('outputSchema', $definition->toArray());
+    }
+
+    #[Test]
+    public function declaredOutputSchemaIsExported(): void
+    {
+        $schema = ['type' => 'object'];
+        $definition = new ToolDefinition(name: 'test', description: 'Test', inputSchema: [], outputSchema: $schema);
+
+        self::assertSame($schema, $definition->toArray()['outputSchema']);
     }
 }

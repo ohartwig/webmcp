@@ -77,6 +77,10 @@ final readonly class FormToolProvider implements ToolProviderInterface
                 annotations: new ToolAnnotations(
                     readOnlyHint: false,
                     untrustedContentHint: false,
+                    // Submitting a form sends a visitor's data to the site
+                    // owner, which cannot be recalled: an agent has to ask the
+                    // visitor before it calls this tool.
+                    consequentialHint: true,
                 ),
                 title: sprintf('Form: %s', $label),
             );

@@ -42,4 +42,15 @@ final class NavigationToolProviderTest extends TestCase
 
         self::assertArrayNotHasKey('required', $schema);
     }
+
+    #[Test]
+    public function declaresTheResultShapeAsOutputSchema(): void
+    {
+        $schema = (new NavigationToolProvider())->getTools()[0]->outputSchema;
+
+        self::assertIsArray($schema);
+        self::assertSame(['success', 'data'], $schema['required']);
+        self::assertArrayHasKey('navigation', $schema['properties']['data']['properties']);
+        self::assertFalse((new NavigationToolProvider())->getTools()[0]->annotations->consequentialHint);
+    }
 }

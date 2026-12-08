@@ -44,6 +44,8 @@
 
   function nonce() {
     if (!noncePromise) {
+      // Not tied to any one call's signal: the nonce is shared, and one
+      // caller aborting must not fail the others waiting on it.
       var body = pageId > 0 ? { pageId: pageId } : {};
       noncePromise = fetch(api + '/nonce', {
         method: 'POST',
@@ -63,7 +65,7 @@
     return noncePromise;
   }
 
-  function call(name, input, value) {
+  function call(name, input, value, signal) {
     var headers = { 'Content-Type': 'application/json', 'X-WebMcp-Nonce': value };
     // A consent-gated tool is only ever run after allowed() passed; the
     // server refuses the call unless the granted category is stated, so a
@@ -74,21 +76,22 @@
       method: 'POST',
       headers: headers,
       credentials: 'same-origin',
-      body: JSON.stringify(input)
+      body: JSON.stringify(input),
+      signal: signal
     });
   }
 
-  function exec(name, input) {
+  function exec(name, input, signal) {
     var used = nonce();
     return used.then(function (value) {
-      return call(name, input, value).then(function (r) {
+      return call(name, input, value, signal).then(function (r) {
         // A 403 is most often an expired nonce (it lives an hour) or one the
         // visitor's address no longer matches. Fetch a fresh one and retry,
         // once; a second 403 is the answer. Concurrent calls that failed on
         // the same nonce share one refresh.
         if (r.status !== 403) return r;
         if (noncePromise === used) noncePromise = null;
-        return nonce().then(function (fresh) { return call(name, input, fresh); });
+        return nonce().then(function (fresh) { return call(name, input, fresh, signal); });
       });
     }).then(function (r) {
       if (!r.ok) throw new Error(name + ': ' + r.status);
@@ -107,11 +110,16 @@
     }
   }
 
-  function run(name, input) {
+  // `signal` is the AbortSignal the agent passes to execute(); aborting it
+  // cancels the request to the API. Undefined for the bridge widget.
+  function run(name, input, signal) {
+    if (signal && signal.aborted) {
+      return Promise.reject(signal.reason !== undefined ? signal.reason : new DOMException('Aborted', 'AbortError'));
+    }
     if (Object.prototype.hasOwnProperty.call(contextData, name)) {
       return Promise.resolve({ success: true, data: contextData[name] });
     }
-    return exec(name, input);
+    return exec(name, input, signal);
   }
 
   function allowed(name) {
@@ -149,15 +157,22 @@
         name: t.name,
         description: t.description,
         inputSchema: t.inputSchema,
-        // ToolExecuteCallback = Promise<any> (object input) — a single argument
-        // per the IDL. There is no second `client` parameter.
-        execute: function (input) { return run(t.name, input); },
+        // execute(input, { signal }) since Chrome 153: the signal aborts this
+        // one execution and is forwarded to the API request. Unregistering the
+        // tool no longer cancels executions already running.
+        execute: function (input, options) {
+          return run(t.name, input, options && options.signal ? options.signal : undefined);
+        },
         annotations: {
           readOnlyHint: ann.readOnlyHint !== false,
-          untrustedContentHint: !!ann.untrustedContentHint
+          untrustedContentHint: !!ann.untrustedContentHint,
+          // Chrome 154: the agent asks the user before running the tool.
+          consequentialHint: !!ann.consequentialHint
         }
       };
       if (t.title) manifest.title = t.title;
+      // Chrome 159: JSON Schema of what execute() resolves with.
+      if (t.outputSchema && typeof t.outputSchema === 'object') manifest.outputSchema = t.outputSchema;
 
       var controller = new AbortController();
       controllers[t.name] = controller;

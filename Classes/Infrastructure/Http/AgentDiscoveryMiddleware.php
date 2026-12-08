@@ -28,6 +28,12 @@ use TYPO3\CMS\Core\Utility\ExtensionManagementUtility;
  *
  * Also adds agent-useful Link headers to all HTML responses.
  *
+ * `/.well-known/http-message-signatures-directory` (Web Bot Auth) is not
+ * served either. That directory publishes the keys a site's own outbound
+ * agent signs its requests with (draft-ietf-webbotauth-httpsig-protocol); a
+ * TYPO3 site makes no such requests, so a directory here would advertise a
+ * capability no request ever uses.
+ *
  * `/.well-known/mcp.json` is deliberately not served. No MCP specification
  * defines that path: server cards (SEP-2127) are found through the AI
  * Catalog / ARD manifest, and a document under a name nobody specifies can
@@ -72,7 +78,6 @@ final readonly class AgentDiscoveryMiddleware implements MiddlewareInterface
             1 === preg_match('#^/\.well-known/agent-skills/([^/]+)/SKILL\.md$#', $path, $match) => $this->handleAgentSkillArtifact($match[1], $site),
             self::ARD_PATH === $path, self::ARD_LEGACY_PATH === $path => $this->handleArdCatalog($site),
             str_starts_with($path, '/.well-known/agent-skills/') && str_ends_with($path, '.json') => $this->handleAgentSkillDetail($path, $request, $site),
-            '/.well-known/http-message-signatures-directory' === $path => $this->handleWebBotAuth(),
             '/auth.md' === $path && $this->hasMcpServer() => $this->handleAuthMd($site),
             default => $this->addLinkHeaders($handler->handle($request), $site),
         };
@@ -191,12 +196,16 @@ final readonly class AgentDiscoveryMiddleware implements MiddlewareInterface
             description: 'Markdown summary of the site, written to be read by an agent.',
         );
 
-        // ARD §4.1: the manifest is an envelope, not a bare list. specVersion
-        // and the host object are what a registry validates before it reads a
-        // single entry - isitagentready.com scored the catalogue as missing
-        // for want of exactly these two keys. The host identifier is the
-        // domain (ARD §4.3 allows "DID or domain"), which is also the
-        // publisher every entry's URN is anchored to.
+        // ARD v0.91 §5.1 requires only `entries`; every other top-level
+        // member is transport-defined and ignored by ARD. specVersion and host
+        // are the AI Catalog envelope (ai-catalog.schema.json in the ARD
+        // repository, which requires specVersion and allows only "1.0"): the
+        // same document answers under ai-catalog.json, where a validator
+        // checks exactly these two keys - isitagentready.com scored the
+        // catalogue as missing without them. "1.0" is therefore the AI Catalog
+        // version, not ARD's, and must not be replaced by "0.91". The host
+        // identifier is the domain, the publisher every entry's URN is
+        // anchored to.
         return $this->jsonResponse([
             'specVersion' => '1.0',
             'host' => [
@@ -390,26 +399,6 @@ final readonly class AgentDiscoveryMiddleware implements MiddlewareInterface
             'page-content' => ['slug' => '/'],
             default => [],
         };
-    }
-
-    private function handleWebBotAuth(): ResponseInterface
-    {
-        $encryptionKey = $GLOBALS['TYPO3_CONF_VARS']['SYS']['encryptionKey'] ?? '';
-        $seed = hash('sha256', $encryptionKey . '|webmcp-bot-auth', true);
-        $keyPair = sodium_crypto_sign_seed_keypair($seed);
-        $publicKey = sodium_crypto_sign_publickey($keyPair);
-
-        $jwks = [
-            'keys' => [
-                [
-                    'kty' => 'OKP',
-                    'crv' => 'Ed25519',
-                    'x' => rtrim(strtr(base64_encode($publicKey), '+/', '-_'), '='),
-                ],
-            ],
-        ];
-
-        return $this->jsonResponse($jwks, 200, 'application/json');
     }
 
     /**

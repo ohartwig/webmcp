@@ -44,4 +44,15 @@ final class SearchToolProviderTest extends TestCase
 
         self::assertContains('query', $tools[0]->inputSchema['required']);
     }
+
+    #[Test]
+    public function declaresTheResultShapeAsOutputSchema(): void
+    {
+        $schema = (new SearchToolProvider())->getTools()[0]->outputSchema;
+
+        self::assertIsArray($schema);
+        self::assertSame(['success', 'data'], $schema['required']);
+        self::assertArrayHasKey('results', $schema['properties']['data']['properties']);
+        self::assertFalse((new SearchToolProvider())->getTools()[0]->annotations->consequentialHint);
+    }
 }

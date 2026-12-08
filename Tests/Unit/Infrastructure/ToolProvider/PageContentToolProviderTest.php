@@ -43,4 +43,15 @@ final class PageContentToolProviderTest extends TestCase
         self::assertArrayHasKey('pageId', $schema['properties']);
         self::assertArrayHasKey('slug', $schema['properties']);
     }
+
+    #[Test]
+    public function declaresTheResultShapeAsOutputSchema(): void
+    {
+        $schema = (new PageContentToolProvider())->getTools()[0]->outputSchema;
+
+        self::assertIsArray($schema);
+        self::assertSame(['success', 'data'], $schema['required']);
+        self::assertArrayHasKey('content', $schema['properties']['data']['properties']);
+        self::assertFalse((new PageContentToolProvider())->getTools()[0]->annotations->consequentialHint);
+    }
 }
