@@ -151,6 +151,7 @@ final class AgentDiscoveryMiddlewareTest extends TestCase
         self::assertStringStartsWith('# auth.md', $body);
         // Every endpoint an agent needs must be reachable from this document alone.
         foreach ([
+            '/.well-known/oauth-protected-resource/mcp',
             '/.well-known/oauth-authorization-server',
             '/mcp_oauth/agent/identity',
             '/mcp_oauth/agent/identity/claim',
@@ -174,6 +175,9 @@ final class AgentDiscoveryMiddlewareTest extends TestCase
         // unclaimed registration buys nothing.
         self::assertStringContainsString('"pre_claim_scopes": []', $body);
         self::assertStringContainsString('until an editor claims it,' . "\n" . 'the registration grants nothing at all', $body);
+        // RFC 9728 §3.1: the bare protected-resource URI describes the domain
+        // (and, with Poppy, names the Poppy issuer), not the MCP endpoint.
+        self::assertStringNotContainsString('/.well-known/oauth-protected-resource`', $body);
         // Retired v0.1.0 response fields must not linger in the recipe.
         self::assertStringNotContainsString('"authorized": false', $body);
         self::assertStringNotContainsString('claim_uri', $body);

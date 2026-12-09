@@ -431,7 +431,8 @@ final readonly class AgentDiscoveryMiddleware implements MiddlewareInterface
 
             ## Step 1 — Discover
 
-            - `{$base}/.well-known/oauth-protected-resource` — the protected resource
+            - `{$base}/.well-known/oauth-protected-resource/mcp` — the MCP endpoint's
+              protected resource metadata (RFC 9728 §3.1, path-inserted)
             - `{$base}/.well-known/oauth-authorization-server` — `token_endpoint`,
               `revocation_endpoint`, `grant_types_supported`, `jwks_uri` and the
               `agent_auth` block (`identity_endpoint`, `claim_endpoint`,
