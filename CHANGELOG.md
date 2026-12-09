@@ -3,6 +3,12 @@
 This package continues `moselwal/webmcp` (last release 1.5.8) as
 `koh/webmcp` with a fresh history. Releases from 1.6.0 on are listed here.
 
+## [1.10.3](https://git.ole-hartwig.eu/ai-ready-platform/platform/webmcp/compare/v1.10.2...v1.10.3) (2026-12-09)
+
+### :bug: Fixes
+
+* **auth-md:** name the path-inserted protected resource metadata of /mcp ([248e2c7](https://git.ole-hartwig.eu/ai-ready-platform/platform/webmcp/commit/248e2c74957e29bff331c068b469b2991ba0e977))
+
 ## [1.10.2](https://git.ole-hartwig.eu/ai-ready-platform/platform/webmcp/compare/v1.10.1...v1.10.2) (2026-12-09)
 
 ### :repeat: Chores
