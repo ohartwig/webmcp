@@ -3,6 +3,12 @@
 This package continues `moselwal/webmcp` (last release 1.5.8) as
 `koh/webmcp` with a fresh history. Releases from 1.6.0 on are listed here.
 
+## [1.10.6](https://git.ole-hartwig.eu/ai-ready-platform/platform/webmcp/compare/v1.10.5...v1.10.6) (2026-12-15)
+
+### :repeat: Chores
+
+* **pinup:** opt in to the typo3-extension preset ([9a632c5](https://git.ole-hartwig.eu/ai-ready-platform/platform/webmcp/commit/9a632c531955ec467eec720a1afa080467d19e52))
+
 ## [1.10.5](https://git.ole-hartwig.eu/ai-ready-platform/platform/webmcp/compare/v1.10.4...v1.10.5) (2026-12-15)
 
 ### :repeat: Chores
