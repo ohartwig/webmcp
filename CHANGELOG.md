@@ -3,6 +3,16 @@
 This package continues `moselwal/webmcp` (last release 1.5.8) as
 `koh/webmcp` with a fresh history. Releases from 1.6.0 on are listed here.
 
+## [1.10.7](https://git.ole-hartwig.eu/ai-ready-platform/platform/webmcp/compare/v1.10.6...v1.10.7) (2026-12-19)
+
+### :bug: Fixes
+
+* **pinup:** one configuration file ([ccbc049](https://git.ole-hartwig.eu/ai-ready-platform/platform/webmcp/commit/ccbc049b3e83027340c9e1d4f1b0871b1ce88630))
+
+### :repeat: Continuous Integrations
+
+* GitHub token for the mirror from OpenBao ([8d67870](https://git.ole-hartwig.eu/ai-ready-platform/platform/webmcp/commit/8d678703d17275d7111399ecd1dd1c5565225da2))
+
 ## [1.10.6](https://git.ole-hartwig.eu/ai-ready-platform/platform/webmcp/compare/v1.10.5...v1.10.6) (2026-12-15)
 
 ### :repeat: Chores
