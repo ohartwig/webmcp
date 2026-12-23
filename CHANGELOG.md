@@ -3,6 +3,18 @@
 This package continues `moselwal/webmcp` (last release 1.5.8) as
 `koh/webmcp` with a fresh history. Releases from 1.6.0 on are listed here.
 
+## [1.10.9](https://git.ole-hartwig.eu/ai-ready-platform/platform/webmcp/compare/v1.10.8...v1.10.9) (2026-12-23)
+
+### :repeat: Continuous Integrations
+
+* make security scanning a gate on this Tier A repository (I-804) ([9f9dd2e](https://git.ole-hartwig.eu/ai-ready-platform/platform/webmcp/commit/9f9dd2e50cd5ac38c4c1e1d8aec4598c8744e990))
+
+### :repeat: Chores
+
+* **deps:** keep the PHP floor out of the bot's hands ([7fae035](https://git.ole-hartwig.eu/ai-ready-platform/platform/webmcp/commit/7fae035e733eddaa9c2c8d7ab7d7944022917c2a))
+* **deps:** update dependency registry.ole-hartwig.eu/devops/images/franken-php/ci to v3.4.145-8.5 ([539a407](https://git.ole-hartwig.eu/ai-ready-platform/platform/webmcp/commit/539a407ccc75ac32f8fd965b486f23493bea7171))
+* **deps:** update dependency registry.ole-hartwig.eu/devops/images/franken-php/ci to v3.4.143-8.5 ([bf02c72](https://git.ole-hartwig.eu/ai-ready-platform/platform/webmcp/commit/bf02c72bb2a37495977af06ce9b626706de9c832))
+
 ## [1.10.8](https://git.ole-hartwig.eu/ai-ready-platform/platform/webmcp/compare/v1.10.7...v1.10.8) (2026-12-20)
 
 ### :repeat: Chores
