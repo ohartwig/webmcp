@@ -3,6 +3,17 @@
 This package continues `moselwal/webmcp` (last release 1.5.8) as
 `koh/webmcp` with a fresh history. Releases from 1.6.0 on are listed here.
 
+## [1.10.14](https://git.ole-hartwig.eu/ai-ready-platform/platform/webmcp/compare/v1.10.13...v1.10.14) (2026-12-28)
+
+### :repeat: Continuous Integrations
+
+* drop the packagist-submit include ([06018bd](https://git.ole-hartwig.eu/ai-ready-platform/platform/webmcp/commit/06018bd5c0d9fc50a66dba4658de561b260555e2))
+
+### :repeat: Chores
+
+* **deps:** refresh lock file (transitive deps, e.g. guzzle) ([dd0ac06](https://git.ole-hartwig.eu/ai-ready-platform/platform/webmcp/commit/dd0ac06ccdda1c0ef9a16a6ecc5f728d546a749f))
+* **deps:** update dependency registry.ole-hartwig.eu/devops/images/franken-php/ci to v3.5.18-8.5 ([1000abd](https://git.ole-hartwig.eu/ai-ready-platform/platform/webmcp/commit/1000abd2ba06bafb6fa38721c5fd4fd63a44a7b2))
+
 ## [1.10.13](https://git.ole-hartwig.eu/ai-ready-platform/platform/webmcp/compare/v1.10.12...v1.10.13) (2026-12-27)
 
 ### :repeat: Chores
